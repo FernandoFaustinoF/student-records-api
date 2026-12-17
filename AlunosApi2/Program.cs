@@ -14,7 +14,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IAlunoService, AlunosService>();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-options.UseSqlServer("Data Source=BV2150581\\SQLEXPRESS;Initial Catalog=Estudos_ASPNET_REACT;Integrated Security=True"));
+options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 //builder.Services.AddHttpContextAccessor();
 
